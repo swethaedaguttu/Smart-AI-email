@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Email Generator</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── BACKGROUND GRAIN ──────────────────────────────────────────────────── -->
+  <div class="bg-grain"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- ── HEADER ────────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">MailCraft <em>AI</em></span>
+      </div>
+      <div class="header-badge">AI Email Assistant</div>
+    </div>
+  </header>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Intelligent Email Assistant</p>
+    <h1 class="hero-title">Turn rough notes<br /><em>into polished emails</em></h1>
+    <p class="hero-sub">Type what you want to say. AI writes it professionally. Send in one click.</p>
+  </section>
+
+  <!-- ── MAIN CARD ─────────────────────────────────────────────────────────── -->
+  <main class="container">
+    <div class="card card-left">
+
+      <!-- ── STEP 1: INPUT ─────────────────────────────────────────────────── -->
+      <div class="step-header">
+        <span class="step-badge">01</span>
+        <h2>Compose your draft</h2>
+      </div>
+
+      <div class="field-group">
+        <label for="recipient">Recipient email address</label>
+        <div class="input-wrap">
+          <span class="input-icon">@</span>
+          <input
+            type="email"
+            id="recipient"
+            placeholder="colleague@company.com"
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="raw-message">Your rough message</label>
+        <textarea
+          id="raw-message"
+          placeholder="e.g. tell john i cant make it to the meeting tuesday, something came up, can we reschedule to thursday same time"
+          rows="6"
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span> / 2000</div>
+      </div>
+
+      <button id="btn-generate" class="btn btn-primary">
+        <span class="btn-icon">✦</span>
+        <span class="btn-label">Generate Professional Email</span>
+        <span class="btn-loader" hidden>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </span>
+      </button>
+
+    </div><!-- /card-left -->
+
+    <!-- ── DIVIDER ARROW ────────────────────────────────────────────────────── -->
+    <div class="arrow-divider">
+      <svg viewBox="0 0 40 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 4 L36 40 L4 76" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="card card-right">
+
+      <!-- ── STEP 2: OUTPUT ────────────────────────────────────────────────── -->
+      <div class="step-header">
+        <span class="step-badge">02</span>
+        <h2>AI-generated email</h2>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✉</div>
+        <p>Your polished email will appear here after generation.</p>
+      </div>
+
+      <!-- Result area (hidden until generated) -->
+      <div id="result-area" class="result-area" hidden>
+
+        <div class="subject-row">
+          <span class="subject-label">Subject</span>
+          <input type="text" id="email-subject" class="subject-input" placeholder="Email subject" />
+        </div>
+
+        <div class="ai-badge-row">
+          <span id="source-badge" class="source-badge"></span>
+        </div>
+
+        <textarea id="email-output" class="email-output" rows="12" spellcheck="true"></textarea>
+
+        <div class="action-row">
+          <button id="btn-copy" class="btn btn-ghost" title="Copy to clipboard">
+            <span>⎘</span> Copy
+          </button>
+          <button id="btn-send" class="btn btn-send">
+            <span class="btn-icon">➤</span>
+            <span class="btn-label">Send Email</span>
+            <span class="btn-loader" hidden>
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </span>
+          </button>
+        </div>
+
+      </div><!-- /result-area -->
+
+    </div><!-- /card-right -->
+  </main><!-- /container -->
+
+  <!-- ── TOAST NOTIFICATION ─────────────────────────────────────────────────── -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ── HOW IT WORKS ──────────────────────────────────────────────────────── -->
+  <section class="how-it-works">
+    <h3>How it works</h3>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Write freely</h4>
+        <p>Type your idea in simple words. You can write naturally without worrying about grammar or formatting.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>AI rewrites it</h4>
+        <p>The system improves your message into a clear and professional email with better tone, structure, and wording.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Edit &amp; send</h4>
+        <p>Review the final draft, make small edits if needed, then send it directly to your recipient.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MailCraft AI. All rights reserved.</p>
+  </footer>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
