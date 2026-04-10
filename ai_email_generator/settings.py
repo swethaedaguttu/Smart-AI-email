@@ -47,6 +47,15 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# WhiteNoise is used for production static file serving.
+# If it's not installed (e.g., running outside venv), don't crash locally.
+try:
+    import whitenoise  # noqa: F401
+except Exception:
+    whitenoise = None
+else:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+
 ROOT_URLCONF = 'ai_email_generator.urls'
 
 TEMPLATES = [
@@ -93,6 +102,11 @@ HUGGINGFACE_API_KEY = os.getenv('HUGGINGFACE_API_KEY', 'hf_your_token_here')
 
 # Static files
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+if whitenoise is not None:
+    # Serve static files in production without needing a separate server.
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

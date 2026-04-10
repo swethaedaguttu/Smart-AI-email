@@ -206,9 +206,21 @@ Try Hugging Face API (google/flan-t5-base)
 | `SMTPAuthenticationError` | Use App Password, NOT your Gmail password |
 | Email not sending | Check `EMAIL_HOST_USER` matches the Gmail used for App Password |
 | HF API returns nothing | Token may have expired — regenerate at huggingface.co |
-| Static files not loading | Run `python manage.py collectstatic` or ensure `DEBUG=True` |
+| Static files not loading | Ensure `DEBUG=True` locally. For deployment run `python manage.py collectstatic` |
 | `ModuleNotFoundError: django` | Activate your virtual environment first |
 | Config not updating | Restart the Django server after editing `.env` |
+
+---
+
+## 🌐 Deployment Notes
+
+- This project includes a `Procfile` for `gunicorn`.
+- Static files are served via WhiteNoise.
+- On the server, run:
+
+```bash
+python manage.py collectstatic --noinput
+```
 
 ---
 
